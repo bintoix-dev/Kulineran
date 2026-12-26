@@ -11,27 +11,24 @@
   html, body { margin: 0; height: 100%; }
   body { background: #0c1114; color: #fff; font-family: Roboto, "Segoe UI", system-ui, sans-serif; }
 
-  /* Satu ukuran teks (--f) untuk semua tombol, mengikuti ukuran layar */
-  :root { --f: min(6.2vw, 4.7vh); }
-
-  /* Layar tegak: 2 kolom */
+  /* HP tegak: 2 kolom */
   .menu {
     display: grid; gap: 12px; padding: 14px; min-height: 100%;
     grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(5, minmax(100px, 1fr));
+    grid-template-rows: repeat(3, minmax(112px, 1fr)) minmax(100px, .85fr) minmax(76px, .65fr);
   }
   a {
     grid-column: span 3; min-width: 0; min-height: 0; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .15em;
-    padding: 0 .4em; border-radius: 20px; text-align: center;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 16px; border-radius: 18px;
     color: #fff; text-decoration: none;
-    font-size: var(--f); font-weight: 700; line-height: 1.1;
+    font-size: 24px; font-weight: 700; line-height: 1.15;
     transition: transform .12s, filter .12s;
   }
   a:active { transform: scale(.97); filter: brightness(1.25); }
   a:focus-visible { outline: 4px solid #fff; outline-offset: -6px; }
   svg {
-    width: 1.15em; height: 1.15em; flex: none;
+    width: 34px; height: 34px; flex: none;
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
@@ -43,23 +40,38 @@
   .vidio { background: #c2185b; }
   .spotify { background: #117a37; }
 
+  .trip, .meet { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; }
+  .trip svg { width: 42px; height: 42px; stroke-width: 1.8; }
   .ev { background: #b9f24a; color: #14210a; }
   .kuliner { background: #ff9d3c; color: #2b1300; }
   .teams { background: #464eb8; }
   .zoom { background: #0b5cff; }
 
+  .trip, .meet { font-size: 21px; gap: 10px; }
+
   /* Layar lebar tegak (HP lipat, tablet); ruang bawah untuk taskbar */
   @media (min-width: 600px) and (orientation: portrait) {
-    :root { --f: min(5.3vw, 4.4vh); }
     .menu { padding-bottom: 88px; }
+    a, .trip, .meet { font-size: clamp(24px, 3.4vw, 44px); }
+    a { padding: 2vw; }
+    svg, .meet svg { width: 1.4em; height: 1.4em; }
+    .trip svg { width: 1.7em; height: 1.7em; }
   }
 
   /* Layar mobil: semua tombol tampil tanpa scroll */
   @media (min-width: 600px) and (orientation: landscape) {
-    :root { --f: min(3.7vw, 8vh); }
-    .menu { height: 100%; min-height: 320px; grid-template-rows: repeat(4, 1fr); }
-    a { flex-direction: row; gap: .35em; }
+    .menu { height: 100%; min-height: 360px; grid-template-rows: 1fr 1fr .85fr .65fr; }
     .app { grid-column: span 2; }
+    a, .trip, .meet { font-size: 26px; }
+  }
+  @media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
+    .menu { padding: 22px; gap: 18px; }
+    a { padding: 20px 24px; border-radius: 24px; }
+    a, .meet { font-size: 36px; }
+    .trip { font-size: 40px; }
+    .trip, .meet { gap: 20px; }
+    svg { width: 48px; height: 48px; }
+    .trip svg { width: 66px; height: 66px; }
   }
   @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 </style>
