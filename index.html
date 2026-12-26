@@ -122,7 +122,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CITY=[['Batam','Batam'],['Palembang','Palembang'],['Lampung','Lampung'],['Cilegon','Cilegon–Anyer'],['Jabodetabek','Jabodetabek'],['Bogor','Bogor–Puncak'],['Sukabumi','Sukabumi'],['Bandung','Bandung'],['Garut','Garut–Tasik–Pangandaran'],['Kuningan','Kuningan'],['Cirebon','Cirebon'],['Tegal','Tegal–Pekalongan'],['Purwokerto','Purwokerto–Dieng'],['Jogja','Jogja'],['Semarang','Semarang'],['Salatiga','Salatiga'],['Solo','Solo'],['Blitar','Blitar–Kediri'],['Malang','Malang'],['Surabaya','Surabaya'],['Bali','Bali']];
 const CH=[['must','⭐ Must Try'],['hap','🔥 Happening'],['view','🏞️ View'],['asri','🌿 Asri'],['cafe','☕ Cafe'],['f4','Sarapan'],['f6','Makan siang'],['f7','Makan malam'],['f1','Buka malam'],['f0','Kaki lima'],['ac','❄️ AC'],['oleh','🎁 Oleh-oleh']];
-let D,R=[],st={city:'Jogja',q:'',on:{},cat:'',area:'',sort:'d',loc:null,locName:'',rad:0,view:'card'},shown=40,open=-1;
+let D,R=[],st={city:'Jogja',q:'',on:{},cat:'',area:'',sort:'d',loc:null,locName:'',rad:0,view:'list'},shown=100,open=-1;
 try{Object.assign(st,JSON.parse(localStorage.getItem('kk_state')||'{}'));st.q=''}catch(e){}
 const save=()=>{try{localStorage.setItem('kk_state',JSON.stringify({city:st.city,on:st.on,cat:st.cat,area:st.area,sort:st.sort,view:st.view,loc:st.loc,locName:st.locName,rad:st.rad}))}catch(e){}};
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
