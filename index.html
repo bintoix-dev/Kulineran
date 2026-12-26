@@ -226,7 +226,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',R.map(r=>({Nama:r[2
 
 Promise.resolve(window.__DATA__).then(j=>{D=j;
  const tot=D.rows.filter(r=>r[1]!=='Oleh-oleh').length;
- $('sub').textContent=`${tot.toLocaleString('id-ID')} tempat makan & kongkow · 14 kota · data Google Maps, versi ${D.ver}`;
+ $('sub').textContent=`${tot.toLocaleString('id-ID')} tempat makan & kongkow · ${CITY.length} kota · data Google Maps, versi ${D.ver}`;
  if(!CITY.some(c=>c[0]===st.city))st.city='Jogja';
  build();run()}).catch(()=>{$('sub').textContent='Data gagal dimuat. Coba muat ulang halaman.'});
 }
