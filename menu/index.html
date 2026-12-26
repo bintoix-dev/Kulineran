@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#0c1114">
 <title>Menu Mobil</title>
 <style>
@@ -21,7 +22,7 @@
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 14px 16px; border-radius: 18px;
     color: #fff; text-decoration: none;
-    font-size: 21px; font-weight: 700; line-height: 1.15;
+    font-size: 25px; font-weight: 700; line-height: 1.1;
     transition: transform .12s, filter .12s;
   }
   a:active { transform: scale(.97); filter: brightness(1.25); }
@@ -46,18 +47,36 @@
   .teams { background: #464eb8; }
   .zoom { background: #0b5cff; }
 
+  .trip, .meet { font-size: 21px; gap: 12px; }
+
+  /* Layar lebar tegak (HP lipat, tablet); ruang bawah untuk taskbar */
+  @media (min-width: 600px) and (orientation: portrait) {
+    .menu { padding-bottom: 72px; }
+    a { padding: 20px 22px; border-radius: 22px; font-size: 44px; }
+    .trip { font-size: 38px; gap: 18px; }
+    .meet { font-size: 32px; gap: 18px; }
+    svg { width: 64px; height: 64px; }
+    .trip svg { width: 74px; height: 74px; }
+    .meet svg { width: 54px; height: 54px; }
+  }
+
   /* Layar mobil: semua tombol tampil tanpa scroll */
   @media (min-width: 600px) and (orientation: landscape) {
     .menu { height: 100%; min-height: 360px; grid-template-rows: 1fr 1fr .85fr .65fr; }
-    .app { grid-column: span 2; }
+    .app { grid-column: span 2; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; font-size: 28px; }
+    .app svg { width: 42px; height: 42px; }
+    .trip { font-size: 28px; }
+    .meet { font-size: 25px; }
   }
   @media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
     .menu { padding: 22px; gap: 18px; }
-    a { padding: 22px 24px; border-radius: 24px; font-size: 28px; }
-    .trip { font-size: 32px; }
-    .trip, .meet { gap: 20px; }
-    svg { width: 48px; height: 48px; }
-    .trip svg { width: 66px; height: 66px; }
+    a { padding: 22px 26px; border-radius: 24px; }
+    .app { font-size: 44px; gap: 20px; }
+    .trip { font-size: 44px; gap: 22px; }
+    .meet { font-size: 36px; gap: 20px; }
+    .app svg { width: 68px; height: 68px; }
+    .trip svg { width: 78px; height: 78px; }
+    .meet svg { width: 54px; height: 54px; }
   }
   @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 </style>
