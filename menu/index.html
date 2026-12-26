@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c1114">
+<title>Menu Mobil</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #0c1114; color: #fff; font-family: Roboto, "Segoe UI", system-ui, sans-serif; }
+
+  /* HP tegak: 2 kolom */
+  .menu {
+    display: grid; gap: 12px; padding: 14px; min-height: 100%;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, minmax(112px, 1fr)) minmax(100px, .85fr) minmax(76px, .65fr);
+  }
+  a {
+    grid-column: span 3; min-width: 0; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 16px; border-radius: 18px;
+    color: #fff; text-decoration: none;
+    font-size: 21px; font-weight: 700; line-height: 1.15;
+    transition: transform .12s, filter .12s;
+  }
+  a:active { transform: scale(.97); filter: brightness(1.25); }
+  a:focus-visible { outline: 4px solid #fff; outline-offset: -6px; }
+  svg {
+    width: 34px; height: 34px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .yt { background: #d90000; }
+  .nf { background: #8f0a10; }
+  .prime { background: #0078a8; }
+  .disney { background: #1b3691; }
+  .vidio { background: #c2185b; }
+  .spotify { background: #117a37; }
+
+  .trip, .meet { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; }
+  .trip svg { width: 42px; height: 42px; stroke-width: 1.8; }
+  .ev { background: #b9f24a; color: #14210a; }
+  .kuliner { background: #ff9d3c; color: #2b1300; }
+  .teams { background: #464eb8; }
+  .zoom { background: #0b5cff; }
+
+  /* Layar mobil: semua tombol tampil tanpa scroll */
+  @media (min-width: 600px) and (orientation: landscape) {
+    .menu { height: 100%; min-height: 360px; grid-template-rows: 1fr 1fr .85fr .65fr; }
+    .app { grid-column: span 2; }
+  }
+  @media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
+    .menu { padding: 22px; gap: 18px; }
+    a { padding: 22px 24px; border-radius: 24px; font-size: 28px; }
+    .trip { font-size: 32px; }
+    .trip, .meet { gap: 20px; }
+    svg { width: 48px; height: 48px; }
+    .trip svg { width: 66px; height: 66px; }
+  }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Menu mobil">
+  <a href="https://youtube.com" class="app yt">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg>
+    <span>YouTube</span>
+  </a>
+  <a href="https://netflix.com" class="app nf">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>
+    <span>Netflix</span>
+  </a>
+  <a href="https://primevideo.com" class="app prime">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>
+    <span>Prime Video</span>
+  </a>
+  <a href="https://www.disneyplus.com/id-id/home" class="app disney">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>
+    <span>Disney+</span>
+  </a>
+  <a href="https://vidio.com" class="app vidio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 16a5.700 5.700 0 0 1 0-8M16 8a5.700 5.700 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>
+    <span>Vidio</span>
+  </a>
+  <a href="https://spotify.com" class="app spotify">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path d="M9 18V6l11-2v12"/></svg>
+    <span>Spotify</span>
+  </a>
+
+  <a href="https://bintoix-dev.github.io/ev-planner/" class="trip ev">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2.200-5.200A2 2 0 0 1 7 5.500h10a2 2 0 0 1 1.800 1.300L21 12v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM5 17v2M19 17v2M12.800 7.500 10 11.500h4l-2.800 3.500"/></svg>
+    <span>EV Road Trip</span>
+  </a>
+  <a href="https://bintoix-dev.github.io/Kulineran/" class="trip kuliner">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.500 8.300V20h-7v-.7A9 9 0 0 1 3 11zM8.500 8c-1-1.300 1-2.200 0-3.800M12.500 8c-1-1.300 1-2.200 0-3.800M16.500 8c-1-1.300 1-2.200 0-3.800"/></svg>
+    <span>Kuliner &amp; Kongkow</span>
+  </a>
+
+  <a href="https://teams.microsoft.com/" class="meet teams">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20v-1.500a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14a5 5 0 0 1 3 4.500V20"/></svg>
+    <span>Join Microsoft Teams</span>
+  </a>
+  <a href="https://app.zoom.us/wc/join" class="meet zoom">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10.500l7-3.500v10l-7-3.500"/></svg>
+    <span>Join Zoom</span>
+  </a>
+</nav>
+</body>
+</html>
