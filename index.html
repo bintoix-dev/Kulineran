@@ -2457,7 +2457,7 @@ function build(){
  $('chips').innerHTML=CH.map(([k,l])=>`<button type="button" data-k="${k}" class="${st.on[k]?'on':''}" aria-pressed="${!!st.on[k]}">${l}</button>`).join('');
  const rows=D.rows.filter(r=>r[0]===st.city);
  const cs=D.cats.filter((c,i)=>rows.some(r=>r[19].includes(i)));
- $('cat').innerHTML='<option value="">Semua jenis</option>'+cs.map(c=>`<option ${c===st.cat?'selected':''}>${esc(c)}</option>`).join('');
+ $('cat').innerHTML='<option value="">Semua jenis</option>'+(st.on.wara?`<option value="__wara__" ${st.cat==='__wara__'?'selected':''}>🏪 Waralaba saja</option>`:'')+cs.map(c=>`<option ${c===st.cat?'selected':''}>${esc(c)}</option>`).join('');
  const ar=[...new Set(rows.map(r=>r[1]).filter(a=>a!=='Oleh-oleh'))];
  const no=rows.filter(r=>r[1]==='Oleh-oleh').length;$('area').innerHTML='<option value="">Semua area</option>'+ar.map(a=>`<option ${a===st.area&&!st.on.oleh?'selected':''}>${esc(a)}</option>`).join('')+(no?`<option value="__oleh__" ${st.on.oleh?'selected':''}>🎁 Oleh-oleh (${no})</option>`:'');
  $('land').innerHTML='<option value="">— pilih titik (hotel, stasiun, dll.) —</option>'+D.locs.filter(l=>l[0]===st.city).map((l,i)=>`<option value="${l[2]},${l[3]}">${esc(l[1])}</option>`).join('');
@@ -2472,6 +2472,7 @@ function run(){
  R=D.rows.filter(r=>{
   if(r[0]!==st.city){if(!xr||r[17]==null||hav(ref[0],ref[1],r[17],r[18])>xr)return false}
   if(!on.wara&&r[9]==='Waralaba / jaringan')return false;
+  if(st.cat==='__wara__'&&r[9]!=='Waralaba / jaringan')return false;
   const ol=r[1]==='Oleh-oleh';if(!st.near&&(on.oleh?!ol:ol))return false;
   if(on.must&&!r[4])return false;if(on.hap&&!r[3])return false;
   if(on.view&&!/View/.test(r[5]))return false;if(on.asri&&!/Asri/.test(r[5]))return false;
@@ -2518,7 +2519,7 @@ function draw(){
 }
 
 $('cities').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.city=b.dataset.c;st.near=false;st.cat='';st.area='';st.rad=0;$('rad').value='0';build();run()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st.on[k]=!st.on[k];b.classList.toggle('on',st.on[k]);b.setAttribute('aria-pressed',st.on[k]);if(k==='oleh'){st.cat='';st.area='';$('area').value=st.on.oleh?'__oleh__':''}run()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st.on[k]=!st.on[k];b.classList.toggle('on',st.on[k]);b.setAttribute('aria-pressed',st.on[k]);if(k==='oleh'){st.cat='';st.area='';$('area').value=st.on.oleh?'__oleh__':''}if(k==='wara'){if(!st.on.wara&&st.cat==='__wara__')st.cat='';const v=st.cat;build();$('cat').value=v}run()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;run()});
 $('cat').addEventListener('change',e=>{st.cat=e.target.value;run()});
 $('area').addEventListener('change',e=>{const v=e.target.value;if(v==='__oleh__'){st.on.oleh=true;st.area=''}else{st.on.oleh=false;st.area=v}const c=document.querySelector('#chips [data-k=oleh]');if(c){c.classList.toggle('on',!!st.on.oleh);c.setAttribute('aria-pressed',!!st.on.oleh)}run()});
