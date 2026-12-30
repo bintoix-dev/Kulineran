@@ -2453,7 +2453,7 @@ function setLoc(c,name){const nc=nearCity(c);let note='';if(nc&&nc.w!==st.city){
 function parseC(s){s=s.trim();const pc=/[23456789CFGHJMPQRVWX]{2,8}\+/i.test(s)&&!/-?\d+\.\d+\s*,/.test(s)?plus(s):null;if(pc)return pc;let m=s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)/);if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null}
 
 function build(){
- $('cities').innerHTML=CITY.map(([k,l])=>`<button type="button" data-c="${k}" class="${k===st.city?'on':''}">${l}</button>`).join('');
+ $('cities').innerHTML=CITY.map(([k,l])=>`<button type="button" data-c="${k}" class="${k===st.city?'on':''}">${l}</button>`).join('');{const c=$('cities'),b=c.querySelector('button.on');if(b)requestAnimationFrame(()=>{const x=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;try{c.scrollTo({left:Math.max(0,x),behavior:'smooth'})}catch(e){c.scrollLeft=Math.max(0,x)}})}
  $('chips').innerHTML=CH.map(([k,l])=>`<button type="button" data-k="${k}" class="${st.on[k]?'on':''}" aria-pressed="${!!st.on[k]}">${l}</button>`).join('');
  const rows=D.rows.filter(r=>r[0]===st.city);
  const cs=D.cats.filter((c,i)=>rows.some(r=>r[19].includes(i)));
