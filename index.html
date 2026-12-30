@@ -2530,9 +2530,17 @@ $('gps').addEventListener('click',()=>{const m=$('gpsm');m.textContent='Meminta 
  try{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{m.textContent='';setLoc([p.coords.latitude,p.coords.longitude],'GPS')},no,{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){no()}});
 $('clr').addEventListener('click',()=>{st.near=false;st.loc=null;st.locName='';st.rad=0;$('rad').value='0';$('land').value='';locUI();run()});
 {const G=i=>document.getElementById(i);
-const findP=q=>{q=q.trim().toLowerCase();if(q.length<2)return null;const L=D.locs.filter(l=>l[1].toLowerCase().includes(q)).sort((a,b)=>(b[0]===st.city)-(a[0]===st.city));if(L.length)return[[+L[0][2],+L[0][3]],L[0][1]];const R=D.rows.filter(r=>r[17]!=null&&clean(r[2]).toLowerCase().includes(q)).sort((a,b)=>(b[0]===st.city)-(a[0]===st.city));if(R.length)return[[R[0][17],R[0][18]],clean(R[0][2])];return null};
-const goP=()=>{const q=G('landq').value,m=G('landm');if(!q.trim())return;const f=findP(q);if(f){m.textContent='';setLoc(f[0],f[1]);return}m.innerHTML='“'+esc(q)+'” belum ada di data. <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener" style="font-weight:700;color:var(--red)">Cari di Google Maps ↗</a> lalu salin koordinat/plus code-nya dan tempel di kolom bawah.';G('coord').focus()};
-G('landgo').addEventListener('click',goP);G('landq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goP()}});G('landq').addEventListener('change',()=>{const f=findP(G('landq').value);if(f&&D.locs.concat([]).length)goP()})}
+const findP=q=>{q=q.trim().toLowerCase();if(q.length<2)return null;const T=q.split(/\s+/).filter(t=>t.length>1),ok=x=>T.every(t=>x.includes(t)),cl=c=>((CITY.find(x=>x[0]===c)||[0,c])[1]+' '+c).toLowerCase(),pri=(a,b)=>(b[0]===st.city)-(a[0]===st.city);
+ let L=D.locs.filter(l=>ok((l[1]+' '+cl(l[0])).toLowerCase())).sort(pri);if(L.length)return[[+L[0][2],+L[0][3]],L[0][1]];
+ let R=D.rows.filter(r=>r[17]!=null&&ok((clean(r[2])+' '+(r[15]||'')+' '+r[1]+' '+cl(r[0])).toLowerCase())).sort(pri);if(R.length)return[[R[0][17],R[0][18]],clean(R[0][2])];return null};
+const gm=q=>'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener" style="font-weight:700;color:var(--red)">Cari di Google Maps ↗</a> lalu salin koordinat/plus code-nya dan tempel di kolom bawah.';
+const goP=()=>{const q=G('landq').value,m=G('landm');if(!q.trim())return;const f=findP(q);if(f){m.textContent='';setLoc(f[0],f[1]);return}
+ m.innerHTML='“'+esc(q)+'” belum ada di data, mencari di peta…';
+ fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=id&accept-language=id&q='+encodeURIComponent(q)).then(r=>r.json()).then(a=>{if(!a.length){m.innerHTML='“'+esc(q)+'” tidak ketemu. '+gm(q);return}
+  m.innerHTML='<b>Pilih lokasi yang cocok</b> (otomatis pindah ke kota terdekat & urut dari yang terdekat):'+a.map(x=>{const nm=x.display_name.split(',').slice(0,3).join(',');return '<button type="button" class="gh" data-ll="'+x.lat+','+x.lon+'" data-nm="'+esc(x.display_name.split(',')[0])+'" style="display:block;width:100%;text-align:left;margin-top:6px;font-weight:600">📍 '+esc(nm)+'</button>'}).join('')+'<div style="margin-top:6px">Tidak ada yang cocok? '+gm(q)+'</div>'})
+ .catch(()=>{m.innerHTML='“'+esc(q)+'” belum ada di data. '+gm(q)})};
+G('landm').addEventListener('click',e=>{const b=e.target.closest('[data-ll]');if(!b)return;const c=b.dataset.ll.split(',').map(Number);G('landm').textContent='';setLoc(c,b.dataset.nm)});
+G('landgo').addEventListener('click',goP);G('landq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goP()}});}
 $('reset').addEventListener('click',()=>{st.near=false;st.q='';st.on={};st.cat='';st.area='';st.loc=null;st.locName='';st.rad=0;st.sort='d';$('q').value='';$('coord').value='';$('gpsm').textContent='';$('locp').classList.remove('open');build();run()});
 $('tutup').addEventListener('click',()=>$('locp').classList.remove('open'));
 $('more').addEventListener('click',()=>{shown+=st.view==='list'?100:40;draw()});
