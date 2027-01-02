@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta 
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bar p{font-size:14px;line-height:1.3;margin-top:2px;white-space:nowrap}.bar a{color:#fff;font-size:14px;text-align:right;line-height:1.3}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bar p{font-size:14px;line-height:1.3;margin-top:2px;white-space:nowrap}.bar .kv{display:inline-block;white-space:nowrap;font-size:13px;margin-left:6px}@media(max-width:519px){.bar .kv{display:block;margin:0}}.bar a{color:#fff;font-size:14px;text-align:right;line-height:1.3}
 .act button.q{flex:0 0 auto;min-height:42px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 #qrm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
 #qrm.open{display:flex}
@@ -44,7 +44,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 #cities button.on{background:#fff;color:var(--red)}
 </style>
 <header><div class="in">
-<div class="bar"><h1>Kuliner & Kongkow</h1><a href="https://bintoix-dev.github.io/rest-area/">Rest Area, SPBU, SPKLU</a></div><div class="bar"><p>Engineered by&nbsp;IB&nbsp;™</p><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
+<div class="bar"><h1>Kuliner & Kongkow</h1><a href="https://bintoix-dev.github.io/rest-area/">Rest Area, SPBU, SPKLU</a></div><div class="bar"><p>Engineered by&nbsp;IB&nbsp;™ <span class="kv"></span></p><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
 <p id="sub">Memuat data…</p>
 <div id="cities"></div>
 </div></header>
@@ -134,7 +134,7 @@ footer{max-width:1000px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
 <button id="more" type="button" hidden>Tampilkan lebih banyak</button>
 </main>
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR Maps"><div class="b"><div class="t" id="qrt"></div><div id="qrs"></div><div class="h">Scan pakai kamera HP untuk buka rute di Google Maps (praktis saat pakai browser di Android Auto).</div><div class="bt"><a id="qra" href="#" target="_blank" rel="noopener">📍 Buka Maps</a><button type="button" id="qrx">Tutup</button></div></div></div>
-<footer>Data dari Google Maps, disusun dari daftar Excel “Kuliner Kongkow”. Jarak = garis lurus; jam buka bisa berubah, cek Maps sebelum berangkat. Tanda: 🔥 happening · ⭐/⭐⭐ must try · ☕ cafe must try · 🏞️ view · 🌿 asri · ⛰️ jalan ekstrem · 🛵 gang sempit · 🅿️ gang tapi ada parkir · 💸 rawan mahal · 🐟 bisa bawa ikan.</footer>
+<footer>Data dari Google Maps, disusun dari daftar Excel “Kuliner Kongkow”. Jarak = garis lurus; jam buka bisa berubah, cek Maps sebelum berangkat. Tanda: 🔥 happening · ⭐/⭐⭐ must try · ☕ cafe must try · 🏞️ view · 🌿 asri · ⛰️ jalan ekstrem · 🛵 gang sempit · 🅿️ gang tapi ada parkir · 💸 rawan mahal · 🐟 bisa bawa ikan.<br>Versi <span class="kv"></span></footer>
 
 <script>
 //---------------------------------------------------------------------
@@ -2556,13 +2556,15 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',R.map(r=>({Nama:r[2
 
 Promise.resolve(window.__DATA__).then(j=>{D=j;
  const tot=D.rows.filter(r=>r[1]!=='Oleh-oleh'&&r[9]!=='Waralaba / jaringan').length,nw=D.rows.filter(r=>r[9]==='Waralaba / jaringan').length;
- $('sub').textContent=`${tot.toLocaleString('id-ID')} tempat makan & kongkow (+${nw} waralaba) · ${CITY.length} kota · data Google Maps, versi ${D.ver}`;
+ $('sub').textContent=`${tot.toLocaleString('id-ID')} tempat makan & kongkow (+${nw} waralaba) · ${CITY.length} kota · data Google Maps`;
  if(!CITY.some(c=>c[0]===st.city))st.city='Jogja';
  $('xr').value=String(st.xr||0);
  build();run()}).catch(()=>{$('sub').textContent='Data gagal dimuat. Coba muat ulang halaman.'});
 }
 {const G=i=>document.getElementById(i);document.addEventListener('click',e=>{const q=e.target.closest('[data-qr]');if(!q)return;e.preventDefault();e.stopPropagation();const u=q.dataset.qr,o=qrcode(0,'M');o.addData(u);o.make();G('qrs').innerHTML=o.createSvgTag({cellSize:6,margin:2,scalable:true});G('qrt').textContent=q.dataset.qn||'';G('qra').href=u;G('qrm').classList.add('open')},true);
 G('qrx').addEventListener('click',()=>G('qrm').classList.remove('open'));G('qrm').addEventListener('click',e=>{if(e.target.id==='qrm')G('qrm').classList.remove('open')});}
+/* Kode versi KL-tanggal-jam (WIB) dari waktu file ini dipasang di server; berganti sendiri setiap pembaruan */
+{const t=new Date(+new Date(document.lastModified)+252e5).toISOString(),k='KL-'+t.slice(0,10).replace(/-/g,'')+'-'+t.slice(11,16).replace(':','');document.querySelectorAll('.kv').forEach(e=>e.textContent=k)}
 </script>
 </body>
 </html>
